@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>史诗级寻宝冒险</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- 游戏标题 -->
+        <header class="game-header">
+            <h1 class="game-title">🏴‍☠️ 史诗级寻宝冒险 🏴‍☠️</h1>
+            <p class="game-subtitle">踏上神秘的寻宝之旅，发现传说中的宝藏！</p>
+        </header>
+
+        <!-- 游戏状态面板 -->
+        <div class="status-panel">
+            <div class="stat-item">
+                <span class="stat-label">❤️ 生命值:</span>
+                <div class="health-bar">
+                    <div class="health-fill" id="healthBar"></div>
+                </div>
+                <span id="healthValue">100</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">⭐ 经验值:</span>
+                <span id="experienceValue">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">🎒 背包:</span>
+                <span id="inventoryCount">0</span> 件物品
+            </div>
+        </div>
+
+        <!-- 游戏进度条 -->
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+            <div class="progress-steps">
+                <div class="step" id="step1">📚 图书馆</div>
+                <div class="step" id="step2">🔍 解码</div>
+                <div class="step" id="step3">🎒 收集</div>
+                <div class="step" id="step4">🌲 森林</div>
+                <div class="step" id="step5">🏛️ 神庙</div>
+                <div class="step" id="step6">🔐 谜题</div>
+                <div class="step" id="step7">💎 宝藏</div>
+            </div>
+        </div>
+
+        <!-- 游戏场景 -->
+        <div class="game-scene">
+            <div class="scene-background" id="sceneBackground">
+                <div class="character" id="character">🧙‍♂️</div>
+                <div class="scene-elements" id="sceneElements"></div>
+            </div>
+        </div>
+
+        <!-- 游戏日志 -->
+        <div class="game-log">
+            <h3>🗞️ 冒险日志</h3>
+            <div class="log-container" id="logContainer">
+                <div class="log-entry welcome">
+                    <span class="log-time">准备开始</span>
+                    <span class="log-message">欢迎来到史诗级寻宝冒险！点击开始按钮开始你的旅程。</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 背包展示 -->
+        <div class="inventory-panel">
+            <h3>🎒 冒险背包</h3>
+            <div class="inventory-grid" id="inventoryGrid">
+                <div class="inventory-slot empty">空</div>
+                <div class="inventory-slot empty">空</div>
+                <div class="inventory-slot empty">空</div>
+                <div class="inventory-slot empty">空</div>
+                <div class="inventory-slot empty">空</div>
+                <div class="inventory-slot empty">空</div>
+            </div>
+        </div>
+
+        <!-- 控制按钮 -->
+        <div class="game-controls">
+            <button id="startBtn" class="btn btn-primary">🚀 开始冒险</button>
+            <button id="resetBtn" class="btn btn-secondary">🔄 重新开始</button>
+            <button id="pauseBtn" class="btn btn-warning" disabled>⏸️ 暂停</button>
+        </div>
+
+        <!-- 游戏结果模态框 -->
+        <div class="modal" id="resultModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="resultTitle">游戏结果</h2>
+                </div>
+                <div class="modal-body">
+                    <div id="resultMessage"></div>
+                    <div id="finalStats"></div>
+                </div>
+                <div class="modal-footer">
+                    <button id="playAgainBtn" class="btn btn-primary">🎮 再玩一次</button>
+                    <button id="closeModalBtn" class="btn btn-secondary">关闭</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 粒子效果容器 -->
+    <div class="particles" id="particles"></div>
+
+    <script src="treasure.js"></script>
+    <script src="game-ui.js"></script>
+</body>
+</html>
