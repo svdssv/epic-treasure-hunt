@@ -4,9 +4,13 @@ class GameUI {
         this.currentGame = null;
         this.isGameRunning = false;
         this.isPaused = false;
+        this.pageManager = null;
+        this.audioManager = null;
+        this.storageManager = null;
         this.initializeElements();
         this.bindEvents();
         this.createParticles();
+        this.initializeManagers();
     }
 
     // 初始化DOM元素
@@ -415,6 +419,83 @@ class GameUI {
     // 关闭模态框
     closeModal() {
         this.elements.resultModal.classList.remove('show');
+    }
+
+    // 初始化管理器
+    initializeManagers() {
+        // 等待其他管理器加载完成
+        setTimeout(() => {
+            if (window.pageManager) {
+                this.pageManager = window.pageManager;
+                console.log('页面管理器已连接');
+            }
+            
+            if (window.audioManager) {
+                this.audioManager = window.audioManager;
+                console.log('音频管理器已连接');
+            }
+            
+            if (window.storageManager) {
+                this.storageManager = window.storageManager;
+                console.log('存储管理器已连接');
+                
+                // 尝试加载保存的游戏状态
+                this.loadGameState();
+            }
+        }, 100);
+    }
+
+    // 加载游戏状态
+    loadGameState() {
+        if (!this.storageManager) return;
+        
+        const savedData = this.storageManager.loadGameData();
+        if (savedData && this.pageManager) {
+            console.log('加载保存的游戏状态:', savedData);
+            
+            // 恢复页面状态
+            if (savedData.currentPage) {
+                this.pageManager.showPage(savedData.currentPage);
+            }
+            
+            // 恢复位置状态
+            if (savedData.currentLocation) {
+                this.pageManager.selectLocation(savedData.currentLocation);
+            }
+            
+            // 恢复游戏状态
+            if (savedData.gameState) {
+                this.pageManager.updateGameState(savedData.gameState);
+            }
+        }
+    }
+
+    // 保存游戏状态
+    saveGameState() {
+        if (!this.storageManager || !this.pageManager) return;
+        
+        const gameData = {
+            currentPage: this.pageManager.currentPage,
+            currentLocation: this.pageManager.currentLocation,
+            gameState: this.pageManager.gameState,
+            timestamp: new Date().toISOString()
+        };
+        
+        this.storageManager.saveGameData(gameData);
+        console.log('游戏状态已保存');
+    }
+
+    // 重置游戏状态
+    resetGameState() {
+        if (this.storageManager) {
+            this.storageManager.clearGameData();
+        }
+        
+        if (this.pageManager) {
+            this.pageManager.resetGame();
+        }
+        
+        console.log('游戏状态已重置');
     }
 }
 

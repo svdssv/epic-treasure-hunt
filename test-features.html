@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>寻宝游戏功能测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .test-section {
+            background: rgba(255, 255, 255, 0.1);
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+        .test-button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .test-button:hover {
+            background: #45a049;
+        }
+        .test-result {
+            margin: 10px 0;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 5px;
+            font-family: monospace;
+        }
+        .success { color: #4CAF50; }
+        .error { color: #f44336; }
+        .warning { color: #ff9800; }
+    </style>
+</head>
+<body>
+    <h1>🏴‍☠️ 寻宝游戏功能测试</h1>
+    
+    <div class="test-section">
+        <h2>📱 页面管理测试</h2>
+        <button class="test-button" onclick="testPageManager()">测试页面管理器</button>
+        <button class="test-button" onclick="testPageSwitching()">测试页面切换</button>
+        <button class="test-button" onclick="testLocationSelection()">测试地点选择</button>
+        <div id="pageManagerResult" class="test-result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>🎵 音频管理测试</h2>
+        <button class="test-button" onclick="testAudioManager()">测试音频管理器</button>
+        <button class="test-button" onclick="testVolumeControl()">测试音量控制</button>
+        <button class="test-button" onclick="testMuteFunction()">测试静音功能</button>
+        <div id="audioManagerResult" class="test-result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>💾 存储管理测试</h2>
+        <button class="test-button" onclick="testStorageManager()">测试存储管理器</button>
+        <button class="test-button" onclick="testSaveLoad()">测试保存/加载</button>
+        <button class="test-button" onclick="testBackupSystem()">测试备份系统</button>
+        <div id="storageManagerResult" class="test-result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>🎮 游戏集成测试</h2>
+        <button class="test-button" onclick="testGameIntegration()">测试游戏集成</button>
+        <button class="test-button" onclick="testStateSync()">测试状态同步</button>
+        <button class="test-button" onclick="testFullWorkflow()">测试完整流程</button>
+        <div id="gameIntegrationResult" class="test-result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>📊 系统信息</h2>
+        <button class="test-button" onclick="showSystemInfo()">显示系统信息</button>
+        <div id="systemInfoResult" class="test-result"></div>
+    </div>
+
+    <script>
+        // 页面管理器测试
+        function testPageManager() {
+            const result = document.getElementById('pageManagerResult');
+            result.innerHTML = '正在测试页面管理器...';
+            
+            try {
+                if (window.pageManager) {
+                    result.innerHTML += '<div class="success">✓ 页面管理器已加载</div>';
+                    result.innerHTML += `<div>当前页面: ${window.pageManager.currentPage}</div>`;
+                    result.innerHTML += `<div>当前位置: ${window.pageManager.currentLocation || '无'}</div>`;
+                } else {
+                    result.innerHTML += '<div class="error">✗ 页面管理器未找到</div>';
+                }
+            } catch (error) {
+                result.innerHTML += `<div class="error">✗ 错误: ${error.message}</div>`;
+            }
+        }
+
+        function testPageSwitching() {
+            const result = document.getElementById('pageManagerResult');
+            
+            if (!window.pageManager) {
+                result.innerHTML += '<div class="error">✗ 页面管理器不可用</div>';
+                return;
+            }
+            
+            try {
+                result.innerHTML += '<div>测试页面切换...</div>';
+                window.pageManager.showPanorama();
+                setTimeout(() => {
+                    result.innerHTML += '<div class="success">✓ 切换到全景页面</div>';
+                    window.pageManager.showGamePage();
+                    setTimeout(() => {
+                        result.innerHTML += '<div class="success">✓ 切换到游戏页面</div>';
+                    }, 500);
+                }, 500);
+            } catch (error) {
+                result.innerHTML += `<div class="error">✗ 页面切换错误: ${error.message}</div>`;
+            }
+        }
+
+        function testLocationSelection() {
+            const result = document.getElementById('pageManagerResult');
+            
+            if (!window.pageManager) {
+                result.innerHTML += '<div class="error">✗ 页面管理器不可用</div>';
+                return;
+            }
+            
+            try {
+                const locations = ['library', 'forest', 'temple', 'treasure'];
+                result.innerHTML += '<div>测试地点选择...</div>';
+                
+                locations.forEach((location, index) => {
+                    setTimeout(() => {
+                        window.pageManager.selectLocation(location);
+                        result.innerHTML += `<div class="success">✓ 选择地点: ${location}</div>`;
+                    }, index * 1000);
+                });
+            } catch (error) {
+                result.innerHTML += `<div class="error">✗ 地点选择错误: ${error.message}</div>`;
+            }
+        }
+
+        // 音频管理器测试
+        function testAudioManager() {
+            const result = document.getElementById('audioManagerResult');
+            result.innerHTML = '正在测试音频管理器...';
+            
+            try {
+                if (window.audioManager) {
+                    result.innerHTML += '<div class="success">✓ 音频管理器已加载</div>';
+                    result.innerHTML += `<div>当前音量: ${window.audioManager.volume}</div>`;
+                    result.innerHTML += `<div>静音状态: ${window.audioManager.isMuted ? '是' : '否'}</div>`;
+                } else {
+                    result.innerHTML += '<div class="error">✗ 音频管理器未找到</div>';
+                }
+            } catch (error) {
+                result.innerHTML += `<div class="error">✗ 错误: ${error.message}</div>`;
+            }
+        }
+
+        function testVolumeControl() {
+            const result = document.getElementById('audioManagerResult');
+            
+            if (!window.audioManager) {
+                result.innerHTML += '<div class="error">✗ 音频管理器不可用</div>';
+                return;
+            }
+            
+            try {
+                result.innerHTML += '<div>测试音量控制...</div>';
+                const originalVolume = window.audioManager.volume;
+                
+                window.audioManager.setVolume(0.5);
+                result.innerHTML += '<div class="success">✓ 设置音量为 50%</div>';
+                
+                setTimeout(() => {
+                    window.audioManager.setVolume(originalVolume);
+                    result.innerHTML += '<div class="success">✓ 恢复原始音量</div>';
+                }, 1000);
+            } catch (error) {
+                result.innerHTML += `<div class="error">✗ 音量控制错误: ${error.message}</div>`;
+            }
+        }
+
+        function testMuteFunction() {
+            const result = document.getElementById('audioManagerResult');
+            
+            if (!window.audioManager) {
+                result.innerHTML += '<div class="error">✗ 音频管理器不可用</div>';
+                return;
+            }
+            
+            try {
+                result.innerHTML += '<div>测试静音功能...</div>';
+                const originalMute = window.audioManager.isMuted;
+                
+                window.audioManager.toggleMute();
+                result.innerHTML += `<div class="success">✓ 切换静音状态: ${window.audioManager.isMuted ? '静音' : '取消静音'}</div>`;
+                
+                setTimeout(() => {
+                    if (window.audioManager.isMuted !== originalMute) {
+                        window.audioManager.toggleMute();
+                    }
+                    result.innerHTML += '<div class="success">✓ 恢复原始静音状态</div>';
+                }, 1000);
+            } catch (error) {
+                result.innerHTML += `<div class="error">✗ 静音功能错误: ${error.message}</div>`;
+            }
+        }
+
+        // 存储管理器测试
+        function testStorageManager() {
+            const result = document.getElementById('storageManagerResult');
+            result.innerHTML = '正在测试存储管理器...';
+            
+            try {
+                if (window.storageManager) {
+                    result.innerHTML += '<div class="success">✓ 存储管理器已加载</div>';
+                    
+                    const storageInfo = window.storageManager.getStorageInfo();
+                    if (storageInfo) {
+                        result.innerHTML += `<div>存储可用: ${storageInfo.isAvailable ? '是' : '否'}</div>`;
+                        result.innerHTML += `<div>有游戏数据: ${storageInfo.hasGameData ? '是' : '否'}</div>`;
+                        result.innerHTML += `<div>备份数量: ${storageInfo.backupCount}</div>`;
+                    }
+                } else {
+                    result.innerHTML += '<div class="error">✗ 存储管理器未找到</div>';
+                }
+            } catch (error) {
+                result.innerHTML += `<div class="error">✗ 错误: ${error.message}</div>`;
+            }
+        }
+
+        function testSaveLoad() {
+            const result = document.getElementById('storageManagerResult');
+            
+            if (!window.storageManager) {
+                result.innerHTML += '<div class="error">✗ 存储管理器不可用</div>';
+                return;
+            }
+            
+            try {
+                result.innerHTML += '<div>测试保存/加载...</div>';
+                
+                const testData = {
+                    currentPage: 'panorama',
+                    currentLocation: 'library',
+                    gameState: {
+                        unlockedLocations: ['library'],
+                        completedLocations: [],
+                        currentStep: 1
+                    },
+                    timestamp: new Date().toISOString()
+                };
+                
+                // 保存测试数据
+                const saveSuccess = window.storageManager.saveGameData(testData);
+                if (saveSuccess) {
+                    result.innerHTML += '<div class="success">✓ 数据保存成功</div>';
+                    
+                    // 加载测试数据
+                    const loadedData = window.storageManager.loadGameData();
+                    if (loadedData && loadedData.currentPage === testData.currentPage) {
+                        result.innerHTML += '<div class="success">✓ 数据加载成功</div>';
+                    } else {
+                        result.innerHTML += '<div class="error">✗ 数据加载失败</div>';
+                    }
+                } else {
+                    result.innerHTML += '<div class="error">✗ 数据保存失败</div>';
+                }
+            } catch (error) {
+                result.innerHTML += `<div class="error">✗ 保存/加载错误: ${error.message}</div>`;
+            }
+        }
+
+        function testBackupSystem() {
+            const result = document.getElementById('storageManagerResult');
+            
+            if (!window.storageManager) {
+                result.innerHTML += '<div class="error">✗ 存储管理器不可用</div>';
+                return;
+            }
+            
+            try {
+                result.innerHTML += '<div>测试备份系统...</div>';
+                
+                const backups = window.storageManager.getBackups();
+                result.innerHTML += `<div>当前备份数量: ${backups.length}</div>`;
+                
+                // 创建备份
+                window.storageManager.createBackup();
+                result.innerHTML += '<div class="success">✓ 备份创建成功</div>';
+                
+                const newBackups = window.storageManager.getBackups();
+                if (newBackups.length > backups.length) {
+                    result.innerHTML += '<div class="success">✓ 备份数量增加</div>';
+                } else {
+                    result.innerHTML += '<div class="warning">⚠ 备份数量未变化</div>';
+                }
+            } catch (error) {
+                result.innerHTML += `<div class="error">✗ 备份系统错误: ${error.message}</div>`;
+            }
+        }
+
+        // 游戏集成测试
+        function testGameIntegration() {
+            const result = document.getElementById('gameIntegrationResult');
+            result.innerHTML = '正在测试游戏集成...';
+            
+            try {
+                if (window.gameUI) {
+                    result.innerHTML += '<div class="success">✓ 游戏UI已加载</div>';
+                    
+                    if (window.gameUI.pageManager) {
+                        result.innerHTML += '<div class="success">✓ 页面管理器已集成</div>';
+                    } else {
+                        result.innerHTML += '<div class="warning">⚠ 页面管理器未集成</div>';
+                    }
+                    
+                    if (window.gameUI.audioManager) {
+                        result.innerHTML += '<div class="success">✓ 音频管理器已集成</div>';
+                    } else {
+                        result.innerHTML += '<div class="warning">⚠ 音频管理器未集成</div>';
+                    }
+                    
+                    if (window.gameUI.storageManager) {
+                        result.innerHTML += '<div class="success">✓ 存储管理器已集成</div>';
+                    } else {
+                        result.innerHTML += '<div class="warning">⚠ 存储管理器未集成</div>';
+                    }
+                } else {
+                    result.innerHTML += '<div class="error">✗ 游戏UI未找到</div>';
+                }
+            } catch (error) {
+                result.innerHTML += `<div class="error">✗ 错误: ${error.message}</div>`;
+            }
+        }
+
+        function testStateSync() {
+            const result = document.getElementById('gameIntegrationResult');
+            
+            if (!window.gameUI || !window.gameUI.storageManager) {
+                result.innerHTML += '<div class="error">✗ 游戏UI或存储管理器不可用</div>';
+                return;
+            }
+            
+            try {
+                result.innerHTML += '<div>测试状态同步...</div>';
+                
+                // 保存当前状态
+                window.gameUI.saveGameState();
+                result.innerHTML += '<div class="success">✓ 状态保存成功</div>';
+                
+                // 加载状态
+                window.gameUI.loadGameState();
+                result.innerHTML += '<div class="success">✓ 状态加载成功</div>';
+            } catch (error) {
+                result.innerHTML += `<div class="error">✗ 状态同步错误: ${error.message}</div>`;
+            }
+        }
+
+        function testFullWorkflow() {
+            const result = document.getElementById('gameIntegrationResult');
+            result.innerHTML += '<div>测试完整工作流程...</div>';
+            
+            try {
+                // 模拟完整的游戏流程
+                if (window.pageManager) {
+                    window.pageManager.showPanorama();
+                    result.innerHTML += '<div class="success">✓ 显示全景页面</div>';
+                    
+                    setTimeout(() => {
+                        window.pageManager.selectLocation('library');
+                        result.innerHTML += '<div class="success">✓ 选择图书馆</div>';
+                        
+                        setTimeout(() => {
+                            if (window.gameUI) {
+                                window.gameUI.saveGameState();
+                                result.innerHTML += '<div class="success">✓ 保存游戏状态</div>';
+                            }
+                        }, 1000);
+                    }, 1000);
+                }
+            } catch (error) {
+                result.innerHTML += `<div class="error">✗ 完整流程错误: ${error.message}</div>`;
+            }
+        }
+
+        // 系统信息
+        function showSystemInfo() {
+            const result = document.getElementById('systemInfoResult');
+            result.innerHTML = '系统信息:';
+            
+            try {
+                result.innerHTML += `<div>浏览器: ${navigator.userAgent}</div>`;
+                result.innerHTML += `<div>本地存储支持: ${typeof(Storage) !== "undefined" ? '是' : '否'}</div>`;
+                result.innerHTML += `<div>音频上下文支持: ${window.AudioContext || window.webkitAudioContext ? '是' : '否'}</div>`;
+                result.innerHTML += `<div>页面加载时间: ${new Date().toLocaleString()}</div>`;
+                
+                if (window.storageManager) {
+                    const storageInfo = window.storageManager.getStorageInfo();
+                    if (storageInfo) {
+                        result.innerHTML += `<div>存储使用: ${(storageInfo.storageUsed / 1024).toFixed(2)} KB</div>`;
+                        result.innerHTML += `<div>存储限制: ${(storageInfo.storageLimit / 1024 / 1024).toFixed(2)} MB</div>`;
+                    }
+                }
+            } catch (error) {
+                result.innerHTML += `<div class="error">✗ 获取系统信息错误: ${error.message}</div>`;
+            }
+        }
+
+        // 页面加载完成后自动运行基础测试
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                testPageManager();
+                testAudioManager();
+                testStorageManager();
+                testGameIntegration();
+                showSystemInfo();
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

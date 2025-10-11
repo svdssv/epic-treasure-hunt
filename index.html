@@ -7,101 +7,396 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="game-container">
-        <!-- 游戏标题 -->
-        <header class="game-header">
-            <h1 class="game-title">🏴‍☠️ 史诗级寻宝冒险 🏴‍☠️</h1>
-            <p class="game-subtitle">踏上神秘的寻宝之旅，发现传说中的宝藏！</p>
-        </header>
+    <!-- 全景页面 -->
+    <div id="panoramaPage" class="page active">
+        <div class="panorama-container">
+            <!-- 游戏标题 -->
+            <header class="game-header">
+                <h1 class="game-title">🏴‍☠️ 史诗级寻宝冒险 🏴‍☠️</h1>
+                <p class="game-subtitle">选择你要探索的地点，开始神秘的寻宝之旅！</p>
+            </header>
 
-        <!-- 游戏状态面板 -->
-        <div class="status-panel">
-            <div class="stat-item">
-                <span class="stat-label">❤️ 生命值:</span>
-                <div class="health-bar">
-                    <div class="health-fill" id="healthBar"></div>
+            <!-- 游戏状态面板 -->
+            <div class="status-panel">
+                <div class="stat-item">
+                    <span class="stat-label">❤️ 生命值:</span>
+                    <div class="health-bar">
+                        <div class="health-fill" id="healthBar"></div>
+                    </div>
+                    <span id="healthValue">100</span>
                 </div>
-                <span id="healthValue">100</span>
-            </div>
-            <div class="stat-item">
-                <span class="stat-label">⭐ 经验值:</span>
-                <span id="experienceValue">0</span>
-            </div>
-            <div class="stat-item">
-                <span class="stat-label">🎒 背包:</span>
-                <span id="inventoryCount">0</span> 件物品
-            </div>
-        </div>
-
-        <!-- 游戏进度条 -->
-        <div class="progress-container">
-            <div class="progress-bar">
-                <div class="progress-fill" id="progressBar"></div>
-            </div>
-            <div class="progress-steps">
-                <div class="step" id="step1">📚 图书馆</div>
-                <div class="step" id="step2">🔍 解码</div>
-                <div class="step" id="step3">🎒 收集</div>
-                <div class="step" id="step4">🌲 森林</div>
-                <div class="step" id="step5">🏛️ 神庙</div>
-                <div class="step" id="step6">🔐 谜题</div>
-                <div class="step" id="step7">💎 宝藏</div>
-            </div>
-        </div>
-
-        <!-- 游戏场景 -->
-        <div class="game-scene">
-            <div class="scene-background" id="sceneBackground">
-                <div class="character" id="character">🧙‍♂️</div>
-                <div class="scene-elements" id="sceneElements"></div>
-            </div>
-        </div>
-
-        <!-- 游戏日志 -->
-        <div class="game-log">
-            <h3>🗞️ 冒险日志</h3>
-            <div class="log-container" id="logContainer">
-                <div class="log-entry welcome">
-                    <span class="log-time">准备开始</span>
-                    <span class="log-message">欢迎来到史诗级寻宝冒险！点击开始按钮开始你的旅程。</span>
+                <div class="stat-item">
+                    <span class="stat-label">⭐ 经验值:</span>
+                    <span id="experienceValue">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">🎒 背包:</span>
+                    <span id="inventoryCount">0</span> 件物品
                 </div>
             </div>
-        </div>
 
-        <!-- 背包展示 -->
-        <div class="inventory-panel">
-            <h3>🎒 冒险背包</h3>
-            <div class="inventory-grid" id="inventoryGrid">
-                <div class="inventory-slot empty">空</div>
-                <div class="inventory-slot empty">空</div>
-                <div class="inventory-slot empty">空</div>
-                <div class="inventory-slot empty">空</div>
-                <div class="inventory-slot empty">空</div>
-                <div class="inventory-slot empty">空</div>
+            <!-- 全景地图 -->
+            <div class="panorama-map">
+                <div class="location-point library" data-location="library">
+                    <div class="location-icon">📚</div>
+                    <div class="location-name">古老图书馆</div>
+                    <div class="location-description">寻找古老的线索</div>
+                </div>
+                
+                <div class="location-point forest" data-location="forest">
+                    <div class="location-icon">🌲</div>
+                    <div class="location-name">神秘森林</div>
+                    <div class="location-description">穿越危险的森林</div>
+                </div>
+                
+                <div class="location-point temple" data-location="temple">
+                    <div class="location-icon">🏛️</div>
+                    <div class="location-name">远古神庙</div>
+                    <div class="location-description">探索神庙的秘密</div>
+                </div>
+                
+                <div class="location-point treasure" data-location="treasure">
+                    <div class="location-icon">💎</div>
+                    <div class="location-name">宝藏洞穴</div>
+                    <div class="location-description">最终的宝藏所在</div>
+                </div>
+            </div>
+
+            <!-- 控制按钮 -->
+            <div class="control-panel">
+                <button id="resetBtn" class="control-btn reset-btn">🔄 重置游戏</button>
+                <button id="saveBtn" class="control-btn save-btn">💾 保存进度</button>
+                <button id="loadBtn" class="control-btn load-btn">📂 加载进度</button>
             </div>
         </div>
+    </div>
 
-        <!-- 控制按钮 -->
-        <div class="game-controls">
-            <button id="startBtn" class="btn btn-primary">🚀 开始冒险</button>
-            <button id="resetBtn" class="btn btn-secondary">🔄 重新开始</button>
-            <button id="pauseBtn" class="btn btn-warning" disabled>⏸️ 暂停</button>
+    <!-- 游戏页面 -->
+    <div id="gamePage" class="page">
+        <div class="game-container">
+            <!-- 返回按钮 -->
+            <div class="navigation">
+                <button id="backBtn" class="nav-btn">← 返回全景</button>
+                <div class="current-location" id="currentLocation">图书馆</div>
+            </div>
+
+            <!-- 游戏进度条 -->
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar"></div>
+                </div>
+                <div class="progress-steps">
+                    <div class="step" id="step1">📚 图书馆</div>
+                    <div class="step" id="step2">🔍 解码</div>
+                    <div class="step" id="step3">🎒 收集</div>
+                    <div class="step" id="step4">🌲 森林</div>
+                    <div class="step" id="step5">🏛️ 神庙</div>
+                    <div class="step" id="step6">🔐 谜题</div>
+                    <div class="step" id="step7">💎 宝藏</div>
+                </div>
+            </div>
+
+            <!-- 游戏场景 -->
+            <div class="game-scene">
+                <div class="scene-background" id="sceneBackground">
+                    <div class="character" id="character">🧙‍♂️</div>
+                    <div class="scene-elements" id="sceneElements"></div>
+                </div>
+            </div>
+
+            <!-- 游戏日志 -->
+            <div class="game-log">
+                <h3>🗞️ 冒险日志</h3>
+                <div class="log-container" id="logContainer">
+                    <div class="log-entry welcome">
+                        <span class="log-time">准备开始</span>
+                        <span class="log-message">欢迎来到史诗级寻宝冒险！选择地点开始你的旅程。</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 背包展示 -->
+            <div class="inventory-panel">
+                <h3>🎒 冒险背包</h3>
+                <div class="inventory-grid" id="inventoryGrid">
+                    <div class="inventory-slot empty">空</div>
+                    <div class="inventory-slot empty">空</div>
+                    <div class="inventory-slot empty">空</div>
+                    <div class="inventory-slot empty">空</div>
+                    <div class="inventory-slot empty">空</div>
+                    <div class="inventory-slot empty">空</div>
+                </div>
+            </div>
+
+            <!-- 控制按钮 -->
+            <div class="game-controls">
+                <button id="startBtn" class="btn btn-primary">🚀 开始冒险</button>
+                <button id="pauseBtn" class="btn btn-warning" disabled>⏸️ 暂停</button>
+            </div>
         </div>
+    </div>
 
-        <!-- 游戏结果模态框 -->
-        <div class="modal" id="resultModal">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h2 id="resultTitle">游戏结果</h2>
+    <!-- 古老图书馆页面 -->
+    <div id="libraryPage" class="page">
+        <div class="location-header">
+            <button id="libraryBackBtn" class="back-btn">← 返回</button>
+            <h1>🏛️ 古老图书馆</h1>
+            <p>寻找古老的智慧和隐藏的线索</p>
+        </div>
+        
+        <div class="exploration-area">
+            <div class="library-scene">
+                <div class="bookshelf" id="bookshelf1">
+                    <h3>📚 古籍区</h3>
+                    <div class="books">
+                        <div class="book clickable" data-book="ancient-map">📜 古老地图</div>
+                        <div class="book clickable" data-book="treasure-guide">📖 寻宝指南</div>
+                        <div class="book clickable" data-book="riddle-book">🔮 谜语之书</div>
+                    </div>
                 </div>
-                <div class="modal-body">
-                    <div id="resultMessage"></div>
-                    <div id="finalStats"></div>
+                
+                <div class="reading-desk">
+                    <h3>🪑 阅读桌</h3>
+                    <div id="currentBook" class="book-content">
+                        <p>选择一本书开始阅读...</p>
+                    </div>
                 </div>
-                <div class="modal-footer">
-                    <button id="playAgainBtn" class="btn btn-primary">🎮 再玩一次</button>
-                    <button id="closeModalBtn" class="btn btn-secondary">关闭</button>
+                
+                <div class="library-puzzle">
+                    <h3>🧩 图书馆谜题</h3>
+                    <p>按正确顺序排列这些符号：</p>
+                    <div class="symbol-puzzle" id="libraryPuzzle">
+                        <div class="symbol" data-symbol="moon">🌙</div>
+                        <div class="symbol" data-symbol="star">⭐</div>
+                        <div class="symbol" data-symbol="sun">☀️</div>
+                        <div class="symbol" data-symbol="key">🗝️</div>
+                    </div>
+                    <div class="puzzle-solution" id="puzzleSolution"></div>
                 </div>
+            </div>
+            
+            <div class="library-inventory">
+                <h3>📋 发现的物品</h3>
+                <div id="libraryItems" class="found-items"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 神秘森林页面 -->
+    <div id="forestPage" class="page">
+        <div class="location-header">
+            <button id="forestBackBtn" class="back-btn">← 返回</button>
+            <h1>🌲 神秘森林</h1>
+            <p>探索茂密的森林，寻找隐藏的秘密</p>
+        </div>
+        
+        <div class="exploration-area">
+            <div class="forest-scene">
+                <div class="forest-path">
+                    <h3>🛤️ 森林小径</h3>
+                    <div class="path-choices">
+                        <button class="path-btn" data-path="left">← 左侧小径</button>
+                        <button class="path-btn" data-path="center">↑ 中央大道</button>
+                        <button class="path-btn" data-path="right">→ 右侧密径</button>
+                    </div>
+                </div>
+                
+                <div class="forest-discovery" id="forestDiscovery">
+                    <p>选择一条路径开始探索...</p>
+                </div>
+                
+                <div class="animal-encounter">
+                    <h3>🦌 森林生物</h3>
+                    <div class="animals">
+                        <div class="animal clickable" data-animal="deer">🦌 温顺的鹿</div>
+                        <div class="animal clickable" data-animal="owl">🦉 智慧猫头鹰</div>
+                        <div class="animal clickable" data-animal="rabbit">🐰 机灵兔子</div>
+                    </div>
+                    <div id="animalMessage" class="animal-message"></div>
+                </div>
+                
+                <div class="forest-puzzle">
+                    <h3>🌿 自然谜题</h3>
+                    <p>找出正确的植物组合：</p>
+                    <div class="plant-puzzle" id="forestPuzzle">
+                        <div class="plant" data-plant="flower">🌸</div>
+                        <div class="plant" data-plant="leaf">🍃</div>
+                        <div class="plant" data-plant="mushroom">🍄</div>
+                        <div class="plant" data-plant="tree">🌳</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="forest-inventory">
+                <h3>🎒 森林收获</h3>
+                <div id="forestItems" class="found-items"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 远古神庙页面 -->
+    <div id="templePage" class="page">
+        <div class="location-header">
+            <button id="templeBackBtn" class="back-btn">← 返回</button>
+            <h1>🏛️ 远古神庙</h1>
+            <p>解开古老的谜题，获得神庙的祝福</p>
+        </div>
+        
+        <div class="exploration-area">
+            <div class="temple-scene">
+                <div class="temple-altar">
+                    <h3>⛩️ 神圣祭坛</h3>
+                    <div class="altar-items">
+                        <div class="altar-slot" data-slot="1">空</div>
+                        <div class="altar-slot" data-slot="2">空</div>
+                        <div class="altar-slot" data-slot="3">空</div>
+                    </div>
+                    <button id="activateAltar" class="btn btn-primary" disabled>🔥 激活祭坛</button>
+                </div>
+                
+                <div class="temple-statues">
+                    <h3>🗿 古老雕像</h3>
+                    <div class="statues">
+                        <div class="statue clickable" data-statue="wisdom">🧙‍♂️ 智慧之神</div>
+                        <div class="statue clickable" data-statue="strength">💪 力量之神</div>
+                        <div class="statue clickable" data-statue="fortune">💰 财富之神</div>
+                    </div>
+                    <div id="statueMessage" class="statue-message"></div>
+                </div>
+                
+                <div class="temple-puzzle">
+                    <h3>🔢 数字谜题</h3>
+                    <p>输入正确的神圣数字组合：</p>
+                    <div class="number-puzzle">
+                        <input type="number" class="number-input" data-position="1" min="1" max="9">
+                        <input type="number" class="number-input" data-position="2" min="1" max="9">
+                        <input type="number" class="number-input" data-position="3" min="1" max="9">
+                        <button id="checkNumbers" class="btn btn-secondary">✓ 检查</button>
+                    </div>
+                    <div id="numberResult" class="puzzle-result"></div>
+                </div>
+            </div>
+            
+            <div class="temple-inventory">
+                <h3>🏺 神庙宝物</h3>
+                <div id="templeItems" class="found-items"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 宝藏洞穴页面 -->
+    <div id="treasurePage" class="page">
+        <div class="location-header">
+            <button id="treasureBackBtn" class="back-btn">← 返回</button>
+            <h1>💎 宝藏洞穴</h1>
+            <p>最终的挑战，获得传说中的宝藏</p>
+        </div>
+        
+        <div class="exploration-area">
+            <div class="treasure-scene">
+                <div class="treasure-chest">
+                    <h3>📦 神秘宝箱</h3>
+                    <div class="chest-locks">
+                        <div class="lock" data-lock="1">🔒</div>
+                        <div class="lock" data-lock="2">🔒</div>
+                        <div class="lock" data-lock="3">🔒</div>
+                    </div>
+                    <button id="openChest" class="btn btn-primary" disabled>🗝️ 开启宝箱</button>
+                </div>
+                
+                <div class="cave-crystals">
+                    <h3>💎 洞穴水晶</h3>
+                    <div class="crystals">
+                        <div class="crystal clickable" data-crystal="red">🔴 红水晶</div>
+                        <div class="crystal clickable" data-crystal="blue">🔵 蓝水晶</div>
+                        <div class="crystal clickable" data-crystal="green">🟢 绿水晶</div>
+                        <div class="crystal clickable" data-crystal="purple">🟣 紫水晶</div>
+                    </div>
+                    <div id="crystalPower" class="crystal-message"></div>
+                </div>
+                
+                <div class="final-puzzle">
+                    <h3>🧩 最终谜题</h3>
+                    <p>使用你在旅程中收集的所有线索：</p>
+                    <div class="final-combination">
+                        <select class="clue-select" data-clue="library">
+                            <option value="">图书馆线索</option>
+                            <option value="moon">月亮</option>
+                            <option value="star">星星</option>
+                            <option value="sun">太阳</option>
+                            <option value="key">钥匙</option>
+                        </select>
+                        <select class="clue-select" data-clue="forest">
+                            <option value="">森林线索</option>
+                            <option value="flower">花朵</option>
+                            <option value="leaf">叶子</option>
+                            <option value="mushroom">蘑菇</option>
+                            <option value="tree">树木</option>
+                        </select>
+                        <select class="clue-select" data-clue="temple">
+                            <option value="">神庙线索</option>
+                            <option value="1">数字1</option>
+                            <option value="3">数字3</option>
+                            <option value="7">数字7</option>
+                            <option value="9">数字9</option>
+                        </select>
+                        <button id="solveFinalPuzzle" class="btn btn-primary">🎯 解开谜题</button>
+                    </div>
+                    <div id="finalResult" class="puzzle-result"></div>
+                </div>
+            </div>
+            
+            <div class="treasure-inventory">
+                <h3>💰 最终宝藏</h3>
+                <div id="treasureItems" class="found-items"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 音频元素 -->
+    <div class="audio-container">
+        <audio id="panoramaMusic" loop>
+            <source src="audio/panorama.mp3" type="audio/mpeg">
+            <source src="audio/panorama.ogg" type="audio/ogg">
+        </audio>
+        <audio id="libraryMusic" loop>
+            <source src="audio/library.mp3" type="audio/mpeg">
+            <source src="audio/library.ogg" type="audio/ogg">
+        </audio>
+        <audio id="forestMusic" loop>
+            <source src="audio/forest.mp3" type="audio/mpeg">
+            <source src="audio/forest.ogg" type="audio/ogg">
+        </audio>
+        <audio id="templeMusic" loop>
+            <source src="audio/temple.mp3" type="audio/mpeg">
+            <source src="audio/temple.ogg" type="audio/ogg">
+        </audio>
+        <audio id="treasureMusic" loop>
+            <source src="audio/treasure.mp3" type="audio/mpeg">
+            <source src="audio/treasure.ogg" type="audio/ogg">
+        </audio>
+        
+        <!-- 音频控制 -->
+        <div class="audio-controls">
+            <button id="audioToggleBtn" class="audio-btn" title="启用/禁用音频">🎵</button>
+            <button id="muteBtn" class="audio-btn">🔊</button>
+            <input type="range" id="volumeSlider" min="0" max="100" value="50" class="volume-slider">
+        </div>
+    </div>
+
+    <!-- 游戏结果模态框 -->
+    <div class="modal" id="resultModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="resultTitle">游戏结果</h2>
+            </div>
+            <div class="modal-body">
+                <div id="resultMessage"></div>
+                <div id="finalStats"></div>
+            </div>
+            <div class="modal-footer">
+                <button id="playAgainBtn" class="btn btn-primary">🎮 再玩一次</button>
+                <button id="closeModalBtn" class="btn btn-secondary">关闭</button>
             </div>
         </div>
     </div>
@@ -111,5 +406,9 @@
 
     <script src="treasure.js"></script>
     <script src="game-ui.js"></script>
+    <script src="audio-manager.js"></script>
+    <script src="storage-manager.js"></script>
+    <script src="page-manager.js"></script>
+    <script src="location-manager.js"></script>
 </body>
 </html>
